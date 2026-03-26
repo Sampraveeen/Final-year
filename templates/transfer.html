@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NeoBank | Send Money</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="navbar">NeoBank</div>
+
+<div class="container">
+    <h2>Send Money</h2>
+    <p>Secure instant transfers between NeoBank users</p>
+
+    <div class="card">
+
+        <label>Receiver Username</label>
+        <input type="text" id="receiver" placeholder="Enter username">
+
+        <label>Amount (₹)</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <!-- 🔥 NEW FIELD ADDED (does NOT break old system) -->
+        <label>Transaction Type</label>
+        <select id="txType">
+            <option value="DEBIT">Debit (Send Money)</option>
+            <option value="CREDIT">Credit (Add Money)</option>
+        </select>
+
+        <button onclick="sendMoney()">Send Money</button>
+
+    </div>
+</div>
+
+<script>
+function sendMoney() {
+    const receiver = document.getElementById("receiver").value;
+    const amount = document.getElementById("amount").value;
+    const type = document.getElementById("txType").value;  // NEW
+
+    fetch("/api/transaction", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            receiver: receiver,
+            amount: amount,
+            type: type   // 👈 sent to backend (old system still works)
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "TRANSACTION_SUCCESS") {
+            alert("Transaction Successful!");
+            window.location.href = "/transactions";
+        } else {
+            alert("Transaction Failed");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Server error");
+    });
+}
+</script>
+
+</body>
+</html>

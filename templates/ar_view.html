@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NeoBank AR Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">NeoBank</div>
+</div>
+
+
+
+<div class="page">
+
+    <h2>AR Smart Banking Dashboard</h2>
+    <p class="subtitle">Live Financial Overview</p>
+
+    <!-- USER INFO -->
+    <div class="card">
+        <h3>User Profile</h3>
+        <p><strong>Username:</strong> <span id="username"></span></p>
+        <p><strong>KYC Status:</strong> Verified</p>
+    </div>
+
+    <!-- ACCOUNT STATS -->
+    <div class="card-grid">
+
+        <div class="card stat-card">
+            <h4>Current Balance</h4>
+            <p id="balance">₹0</p>
+        </div>
+
+        <div class="card stat-card">
+            <h4>Total Credits</h4>
+            <p id="credits">₹0</p>
+        </div>
+
+        <div class="card stat-card">
+            <h4>Total Debits</h4>
+            <p id="debits">₹0</p>
+        </div>
+
+        <div class="card stat-card">
+            <h4>Total Transactions</h4>
+            <p id="txCount">0</p>
+        </div>
+
+    </div>
+
+    <!-- GRAPH -->
+    <div class="card">
+        <h3>Transaction Comparison</h3>
+        <canvas id="txChart"></canvas>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="card">
+        <h3>Recent Activity</h3>
+        <div id="recentTx"></div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 NeoBank. Secure Digital Banking Platform.
+</footer>
+
+<script>
+const CURRENT_USER = "{{ session.get('user', {}).get('username', '') }}";
+document.getElementById("username").innerText = CURRENT_USER;
+
+fetch("/api/transactions")
+.then(res => res.json())
+.then(data => {
+
+    let credits = 0;
+    let debits = 0;
+    let balance = 0;
+
+    const recentContainer = document.getElementById("recentTx");
+    recentContainer.innerHTML = "";
+
+    if (!data || data.length === 0) return;
+
+    data.reverse().forEach((tx, i) => {
+
+        const isDebit = tx.sender === CURRENT_USER;
+        const amount = parseInt(tx.amount);
+
+        if (isDebit) {
+            debits += amount;
+            balance -= amount;
+        } else {
+            credits += amount;
+            balance += amount;
+        }
+
+        if (i < 5) {
+            const row = document.createElement("p");
+            row.innerHTML = `${isDebit ? "DEBIT" : "CREDIT"} ₹${amount} • ${tx.timestamp}`;
+            recentContainer.appendChild(row);
+        }
+    });
+
+    document.getElementById("credits").innerText = "₹" + credits;
+    document.getElementById("debits").innerText = "₹" + debits;
+    document.getElementById("balance").innerText = "₹" + balance;
+    document.getElementById("txCount").innerText = data.length;
+
+    // Chart
+    new Chart(document.getElementById("txChart"), {
+        type: "bar",
+        data: {
+            labels: ["Credits", "Debits"],
+            datasets: [{
+                label: "Amount (₹)",
+                data: [credits, debits]
+            }]
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

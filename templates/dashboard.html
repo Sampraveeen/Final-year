@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NeoBank Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">NeoBank</div>
+
+    <div style="margin-left:auto; display:flex; gap:15px; align-items:center;">
+
+        {% if session.get('user') %}
+            <span style="font-weight:600;">
+                👤 {{ session['user']['username'] }}
+            </span>
+
+            <a href="#" onclick="logoutUser()" style="color:red; font-weight:600;">
+                Logout
+            </a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        {% endif %}
+
+    </div>
+</div>
+
+
+<div class="page">
+    <h2>📊 Banking Analytics & Risk Dashboard</h2>
+    <p>This module provides real-time analytics and risk monitoring for banking operations.</p>
+
+    <div class="card-grid">
+
+        <!-- USER ACTIVITY -->
+        <div class="card">
+            <h3>User Activity Overview</h3>
+            <p>Tracks login behavior, transaction frequency, and session patterns.</p>
+            <p>Status: Monitoring Active</p>
+        </div>
+
+        <!-- RISK ANALYSIS -->
+        <div class="card">
+            <h3>Risk Assessment Engine</h3>
+            <p>Analyzes transaction behavior to detect abnormal financial activity.</p>
+            <p>Current Risk Level: Low</p>
+        </div>
+
+        <!-- FRAUD DETECTION -->
+        <div class="card">
+            <h3>Fraud Detection Signals</h3>
+            <p>AI-driven monitoring of suspicious transaction patterns.</p>
+            <p>Fraud Alerts: None Detected</p>
+        </div>
+
+        <!-- BEHAVIOR ANALYTICS -->
+        <div class="card">
+            <h3>Behavioral Insights</h3>
+            <p>Analyzes user spending habits for personalized financial services.</p>
+            <p>Insights Engine: Active</p>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    NeoBank Analytics Module — Big Data & Risk Management System
+</footer>
+<script>
+function logoutUser() {
+    fetch("/logout")
+    .then(() => {
+        window.location.href = "/";
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NeoBank | Profile & KYC</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">NeoBank</div>
+</div>
+
+<div class="page" style="display:flex; gap:40px;">
+
+    <!-- LEFT: KYC FORM -->
+    <div class="card" style="flex:1;">
+        <h2>KYC Registration</h2>
+
+        <input id="name" placeholder="Full Name"><br><br>
+        <input id="dob" type="date"><br><br>
+        <select id="gender">
+            <option value="">Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select><br><br>
+
+        <input id="aadhaar" placeholder="Aadhaar Number"><br><br>
+        <input id="pan" placeholder="PAN Number"><br><br>
+
+        <input id="address" placeholder="Address"><br><br>
+        <input id="city" placeholder="City"><br><br>
+        <input id="state" placeholder="State"><br><br>
+        <input id="pincode" placeholder="Pincode"><br><br>
+
+        <input id="account" placeholder="Bank Account Number"><br><br>
+        <input id="ifsc" placeholder="IFSC Code"><br><br>
+
+        <select id="type">
+            <option>Savings</option>
+            <option>Current</option>
+        </select><br><br>
+
+       <button id="submitKycBtn" type="button" class="kyc-btn">
+    Submit KYC
+</button>
+
+    </div>
+
+
+    <!-- RIGHT: KYC DETAILS -->
+    <div class="card" style="flex:1;">
+        <h2>KYC Details</h2>
+        <div id="kycData">No KYC submitted yet</div>
+    </div>
+
+</div>
+
+
+<script>
+async function submitKYC() {
+    const data = {
+        name: name.value,
+        dob: dob.value,
+        gender: gender.value,
+        aadhaar: aadhaar.value,
+        pan: pan.value,
+        address: address.value,
+        city: city.value,
+        state: state.value,
+        pincode: pincode.value,
+        account: account.value,
+        ifsc: ifsc.value,
+        type: type.value
+    };
+
+    const res = await fetch("/api/kyc", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if(result.status === "SUCCESS"){
+        alert("KYC Saved Successfully");
+        loadKYC();
+    } else {
+        alert("Error saving KYC");
+    }
+}
+
+async function loadKYC() {
+    const res = await fetch("/api/kyc");
+    const data = await res.json();
+
+    if(!data.name) return;
+
+    kycData.innerHTML = `
+        <p><b>Name:</b> ${data.name}</p>
+        <p><b>DOB:</b> ${data.dob}</p>
+        <p><b>Gender:</b> ${data.gender}</p>
+        <p><b>Aadhaar:</b> ${data.aadhaar}</p>
+        <p><b>PAN:</b> ${data.pan}</p>
+        <p><b>Address:</b> ${data.address}, ${data.city}, ${data.state} - ${data.pincode}</p>
+        <p><b>Account:</b> ${data.account}</p>
+        <p><b>IFSC:</b> ${data.ifsc}</p>
+        <p><b>Account Type:</b> ${data.type}</p>
+        <p style="color:green;"><b>KYC Status: Submitted</b></p>
+    `;
+}
+
+loadKYC();
+</script>
+
+<footer class="footer">
+© 2026 NeoBank. Secure Digital Banking Platform.
+</footer>
+<script>
+document.getElementById("submitKycBtn").addEventListener("click", async () => {
+
+    const data = {
+        name: document.getElementById("name").value,
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        aadhaar: document.getElementById("aadhaar").value,
+        pan: document.getElementById("pan").value,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        state: document.getElementById("state").value,
+        pincode: document.getElementById("pincode").value,
+        account: document.getElementById("account").value,
+        ifsc: document.getElementById("ifsc").value,
+        type: document.getElementById("type").value
+    };
+
+    try {
+        const res = await fetch("/api/kyc", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if(result.status === "SUCCESS"){
+            alert("KYC Saved Successfully");
+            location.reload();
+        } else {
+            alert("Error saving KYC");
+        }
+
+    } catch(e){
+        alert("Server error");
+    }
+});
+</script>
+<script>
+function logoutUser() {
+    fetch("/logout")
+    .then(() => {
+        window.location.href = "/";
+    });
+}
+</script>
+
+</body>
+</html>

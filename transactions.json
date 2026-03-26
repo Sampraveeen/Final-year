@@ -1,0 +1,50 @@
+[
+    {
+        "from_account": "sam",
+        "to_account": "varalaskmi_0",
+        "amount": 99,
+        "type": "CREDIT",
+        "status": "SUCCESS",
+        "timestamp": "2026-01-24 21:18:31"
+    },
+    {
+        "from_account": "sam",
+        "to_account": "samiksha",
+        "amount": 88,
+        "type": "DEBIT",
+        "status": "SUCCESS",
+        "timestamp": "2026-01-24 21:19:26"
+    },
+    {
+        "from_account": "varalaskmi_0",
+        "to_account": "sam",
+        "amount": 22,
+        "type": "CREDIT",
+        "status": "SUCCESS",
+        "timestamp": "2026-01-24 21:57:56"
+    },
+    {
+        "from_account": "varalaskmi_0",
+        "to_account": "sam",
+        "amount": 8,
+        "type": "DEBIT",
+        "status": "SUCCESS",
+        "timestamp": "2026-01-24 21:58:47"
+    },
+    {
+        "from_account": "varalaskmi_0",
+        "to_account": "sam",
+        "amount": 56,
+        "type": "DEBIT",
+        "status": "SUCCESS",
+        "timestamp": "2026-01-26 09:40:24"
+    },
+    {
+        "from_account": "john_1",
+        "to_account": "sam",
+        "amount": 455,
+        "type": "CREDIT",
+        "status": "SUCCESS",
+        "timestamp": "2026-01-26 12:54:55"
+    }
+]

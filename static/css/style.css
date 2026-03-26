@@ -1,0 +1,236 @@
+html, body {
+    height: 100%;
+}
+
+/* ================= RESET & BASE ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f8fc;
+    color: #000;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: #0a58ca;
+    padding: 15px 30px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar .btn {
+    background: white;
+    color: #0a58ca;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* ================= PAGE LAYOUT ================= */
+.page {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* ================= HERO ================= */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ================= CARD GRID ================= */
+.card-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;       /* 🔑 makes rows expand */
+    gap: 30px;
+    margin-top: 40px;
+    grid-auto-rows: 1fr;
+}
+
+
+
+/* ================= FEATURE CARDS ================= */
+.card {
+    background: white;
+    padding: 40px 20px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #0a58ca; /* highlight on hover */
+    box-shadow: 0 12px 32px rgba(10, 88, 202, 0.18);
+}
+
+
+/* Icon (emoji) */
+.card h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.card span {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ================= CONTAINER (OTHER PAGES) ================= */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    background: #0a58ca;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+/* ================= FOOTER ================= */
+.footer {
+    margin-top: auto;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 13px;
+    color: #ffffff;
+    background: #000000;
+}
+.kyc-page {
+    padding: 20px;
+}
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+.kyc-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.kyc-form {
+    flex: 1;
+}
+
+.kyc-details {
+    flex: 1;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.primary-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #155ab6;
+}
+
+.kyc-status {
+    color: green;
+    font-weight: bold;
+}
+.kyc-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1e66ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.kyc-btn:hover {
+    background: #0d4ed8;
+}
+.card-img {
+    width: 100%;
+    height: 160px;        /* same height for all cards */
+    object-fit: contain;  /* SHOW FULL IMAGE — NO CROPPING */
+    background: #f8fbff;  /* soft background so empty space looks clean */
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 10px;        /* breathing space around image */
+}
+
+
+.card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 16px;
+
+    /* 🔥 NEW RICH EFFECTS */
+    border: 1.5px solid #e3ecf7;   /* soft fintech border */
+    box-shadow: 0 8px 24px rgba(10, 88, 202, 0.08); /* depth */
+    
+    transition: all 0.3s ease;
+}

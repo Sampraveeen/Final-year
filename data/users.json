@@ -1,0 +1,37 @@
+[
+    {
+        "user_id": "d556272a-894f-4624-929a-488e29b0ef20",
+        "username": "Johnpeter_01",
+        "password_hash": "17756315ebd47b7110359fc7b168179bf6f2df3646fcc888bc8aa05c78b38ac1",
+        "created_at": 1768923829.5199172,
+        "kyc_verified": false
+    },
+    {
+        "user_id": "89ff53ac-8d88-421f-ba44-4fc4427a9d1a",
+        "username": "varalaskmi_0",
+        "password_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        "created_at": 1768924025.512582,
+        "kyc_verified": false
+    },
+    {
+        "user_id": "b647fb42-a6c5-4cd3-9c01-e53b85092e21",
+        "username": "sam",
+        "password_hash": "6b374eafa2c47641c91679ddf69547944f0b7b72d81a9289180d4b150d13aaef",
+        "created_at": 1769266382.788514,
+        "kyc_verified": false
+    },
+    {
+        "user_id": "91809dca-bb3a-4faf-a6c3-d52ec21b9576",
+        "username": "john_1",
+        "password_hash": "314ffd6162923d94123a7010c7c67be278592e5922ac5e3e404d65aa01608293",
+        "created_at": 1769412252.0009077,
+        "kyc_verified": false
+    },
+    {
+        "user_id": "d7dbb7ae-4fc6-4867-af30-02c9da1aef9e",
+        "username": "sam08",
+        "password_hash": "d31d2d3770d529973be41e8d5cc65dcdd50666f6e6b8de7f645319fe09025c1d",
+        "created_at": 1774506303.8422894,
+        "kyc_verified": false
+    }
+]

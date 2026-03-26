@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nearest Bank Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Nearest Bank Branch</h1>
+
+    <div class="card">
+        <h2>NeoBank – Main Branch</h2>
+
+        <p><b>Branch Code:</b> NB001</p>
+        <p><b>IFSC Code:</b> NEOB0001234</p>
+
+        <h3>Bank Manager Details</h3>
+        <p><b>Name:</b> Mr. Arun Kumar</p>
+        <p><b>Designation:</b> Branch Manager</p>
+        <p><b>Contact:</b> +91 98765 43210</p>
+        <p><b>Email:</b> arun.kumar@neobank.com</p>
+
+        <h3>Branch Address</h3>
+        <p>
+            NeoBank Main Branch,<br>
+            2nd Floor, Tech Park Road,<br>
+            MG Nagar,<br>
+            Chennai – 600096,<br>
+            Tamil Nadu, India
+        </p>
+    </div>
+
+    <br>
+
+    <a href="/" class="btn">Back to Home</a>
+</div>
+<script>
+function logoutUser() {
+    fetch("/logout")
+    .then(() => {
+        window.location.href = "/";
+    });
+}
+</script>
+
+</body>
+</html>

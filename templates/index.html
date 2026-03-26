@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NeoBank | Smart Banking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">NeoBank</div>
+
+    <div>
+        {% if session.get('user') %}
+            <span style="font-weight:600;">👤 {{ session['user']['username'] }}</span>
+            <a href="/logout" class="btn">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/signup" class="btn">Sign Up</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+    <div class="hero" style="text-align:center; padding-top:30px;">
+        <h1 style="color:red;">WELCOME TO NEOBANKING</h1>
+        <p>Secure • Digital • Smart Banking</p>
+    </div>
+
+    <!-- CARD GRID -->
+    <div class="card-grid">
+
+        <a href="/ar_view" class="card">
+            <img src="{{ url_for('static', filename='images/dashboard.jpg') }}" class="card-img">
+            <h3>Dashboard</h3>
+            <span>Account Overview</span>
+        </a>
+
+        <a href="/transactions" class="card">
+            <img src="{{ url_for('static', filename='images/transactions.png') }}" class="card-img">
+            <h3>Transactions</h3>
+            <span>Track Payments</span>
+        </a>
+
+        <a href="/loans" class="card">
+            <img src="{{ url_for('static', filename='images/loans.jpg') }}" class="card-img">
+            <h3>Loans</h3>
+            <span>Smart Credit</span>
+        </a>
+
+        <a href="/rewards" class="card">
+            <img src="{{ url_for('static', filename='images/rewards.jpg') }}" class="card-img">
+            <h3>Rewards</h3>
+            <span>Earn Benefits</span>
+        </a>
+
+        <a href="/profile" class="card">
+            <img src="{{ url_for('static', filename='images/profile&kyc.jpg') }}" class="card-img">
+            <h3>Profile & KYC</h3>
+            <span>User Security</span>
+        </a>
+
+        <a href="/transfer" class="card">
+            <img src="{{ url_for('static', filename='images/sendmoney(transfer).jpg') }}" class="card-img">
+            <h3>Send Money</h3>
+            <span>Instant Transfer</span>
+        </a>
+
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 NeoBank. Secure Digital Banking Platform.
+</footer>
+
+</body>
+</html>

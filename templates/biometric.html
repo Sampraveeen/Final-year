@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biometric Authentication | NeoBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .biometric-card {
+            background: rgba(255,255,255,0.12);
+            padding: 30px;
+            width: 380px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .biometric-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .biometric-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .scan-box {
+            margin: 25px auto;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px dashed #00e0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 2s infinite;
+            font-size: 50px;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0,224,255,0.6); }
+            70% { box-shadow: 0 0 0 20px rgba(0,224,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(0,224,255,0); }
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #00e0ff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00bcd4;
+        }
+
+        .status {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="biometric-card">
+    <h2>🔐 Biometric Authentication</h2>
+    <p>Simulated biometric verification (Fingerprint / Face)</p>
+
+    <div class="scan-box">🖐️</div>
+
+    <button onclick="verifyBiometric()">Scan & Verify</button>
+
+    <div class="status" id="status"></div>
+</div>
+
+<script>
+function verifyBiometric() {
+    const status = document.getElementById("status");
+    status.innerText = "Scanning biometric data...";
+    status.style.color = "#ffd700";
+
+    setTimeout(() => {
+        status.innerText = "Biometric Verified Successfully ✔";
+        status.style.color = "#00ff99";
+
+        setTimeout(() => {
+            window.location.href = "/dashboard";
+        }, 1200);
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

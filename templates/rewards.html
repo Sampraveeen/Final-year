@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NeoBank | Benefit Programs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background: #f4f7fb;
+        }
+
+        .page {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .benefit-container {
+            width: 100%;
+            max-width: 1100px;
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-enable {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .btn-disable {
+            background: #6b7280;
+            color: #fff;
+        }
+
+        .btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .info-box {
+            margin-top: 25px;
+            background: #f9fafb;
+            padding: 15px;
+            font-size: 13px;
+            color: #555;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="navbar">
+    <div class="logo">NeoBank</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page">
+    <div class="benefit-container">
+
+        <h2>Benefit Programs</h2>
+        <p class="subtitle">
+            Manage system-enabled banking benefits linked to your NeoBank account
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Program</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- TRANSFER BENEFITS -->
+                <tr>
+                    <td><strong>Transfer Benefits</strong></td>
+                    <td>System-level incentives applied during eligible fund transfers</td>
+                    <td>
+                        <span id="status-transfer" class="badge inactive">INACTIVE</span>
+                    </td>
+                    <td>
+                        <button id="btn-transfer"
+                                class="btn btn-enable"
+                                onclick="toggleBenefit('transfer')">
+                            Enable
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- UTILITY BENEFITS -->
+                <tr>
+                    <td><strong>Utility Payment Benefits</strong></td>
+                    <td>Benefits applied to electricity and essential utility payments</td>
+                    <td>
+                        <span id="status-utility" class="badge inactive">INACTIVE</span>
+                    </td>
+                    <td>
+                        <button id="btn-utility"
+                                class="btn btn-enable"
+                                onclick="toggleBenefit('utility')">
+                            Enable
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- DIGITAL PAYMENTS -->
+                <tr>
+                    <td><strong>Digital Payment Incentives</strong></td>
+                    <td>Incentives applied on UPI and wallet-based digital transactions</td>
+                    <td>
+                        <span id="status-digital" class="badge inactive">INACTIVE</span>
+                    </td>
+                    <td>
+                        <button id="btn-digital"
+                                class="btn btn-enable"
+                                onclick="toggleBenefit('digital')">
+                            Enable
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            Benefit availability depends on user authentication, account status,
+            and internal system eligibility rules. Changes are securely logged
+            and applied immediately.
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 NeoBank. Secure Digital Banking Platform.
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function toggleBenefit(type) {
+
+    fetch("/api/dashboard")
+        .then(res => {
+            if (res.status === 401) {
+                alert("Please login to manage benefits");
+                return;
+            }
+
+            const statusEl = document.getElementById("status-" + type);
+            const btnEl = document.getElementById("btn-" + type);
+
+            const isActive = statusEl.classList.contains("active");
+
+            statusEl.className = "badge " + (isActive ? "inactive" : "active");
+            statusEl.innerText = isActive ? "INACTIVE" : "ACTIVE";
+
+            btnEl.innerText = isActive ? "Enable" : "Disable";
+            btnEl.className = "btn " + (isActive ? "btn-enable" : "btn-disable");
+        })
+        .catch(() => {
+            alert("Server error. Please try again.");
+        });
+}
+</script>
+
+</body>
+</html>

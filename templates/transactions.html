@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NeoBank | Transactions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">NeoBank</div>
+</div>
+
+<div class="page">
+    <h2>Transaction Activity</h2>
+    <p class="subtitle">Verified financial transactions linked to your account</p>
+
+    <div class="card single-card">
+
+        <!-- TABLE HEADER -->
+        <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.3fr;font-weight:600;padding-bottom:10px;border-bottom:1px solid #eee;">
+            <div>Account</div>
+            <div>Transaction Type</div>
+            <div>Status</div>
+            <div>Amount (₹)</div>
+            <div>Date & Time</div>
+        </div>
+
+        <!-- TRANSACTION LIST -->
+        <div id="transactionsList" style="margin-top:10px;"></div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 NeoBank. Secure Digital Banking Platform.
+</footer>
+
+<script>
+const CURRENT_USER = "{{ session.get('user', {}).get('username', '') }}";
+
+fetch("/api/transactions")
+.then(res => res.json())
+.then(data => {
+
+    const container = document.getElementById("transactionsList");
+    container.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        container.innerHTML = "<p style='color:#666;margin-top:10px;'>No transactions recorded.</p>";
+        return;
+    }
+
+    data.reverse().forEach(tx => {
+
+        const isDebit = tx.from_account === CURRENT_USER;
+        const txType = isDebit ? "DEBIT" : "CREDIT";
+
+        const displayAccount = isDebit ? tx.to_account : tx.from_account;
+
+        const row = document.createElement("div");
+        row.style.display = "grid";
+        row.style.gridTemplateColumns = "1.2fr 1fr 1fr 1fr 1.3fr";
+        row.style.padding = "12px 0";
+        row.style.borderBottom = "1px solid #f0f0f0";
+
+        row.innerHTML = `
+            <div>${displayAccount}</div>
+            <div style="font-weight:600;">${txType}</div>
+            <div style="color:green;font-weight:600;">SUCCESS</div>
+            <div style="font-weight:600;">₹${tx.amount}</div>
+            <div>${tx.timestamp}</div>
+        `;
+
+        container.appendChild(row);
+    });
+});
+</script>
+
+</body>
+</html>
